@@ -140,7 +140,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font:300
 details p{padding:0 0 24px;color:var(--cinza);max-width:40em}
 
 .sobre{position:relative;min-height:min(96vh,940px);display:grid;align-items:end;overflow:hidden;color:#fff;background:#000}
-.sobre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sobre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sobre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.2) 35%,rgba(0,0,0,.86))}
 .sobre .in{position:relative;z-index:2;width:100%;padding:clamp(72px,10vw,150px) var(--m) clamp(40px,6vw,80px)}
 .acoes{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:clamp(28px,4vw,48px)}
@@ -207,7 +207,7 @@ dialog .x{justify-self:end}dialog .pe{display:flex;justify-content:space-between
 @media(max-width:600px){.fatos{grid-template-columns:minmax(0,1fr)}.ficha div{grid-template-columns:minmax(0,1fr)}.ficha dt{padding-top:0}}
 
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.lam img,.aerea img,.duo img,.sobre>img{animation:zv linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.lam img,.aerea img,.duo img,.sobre img{animation:zv linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
 @keyframes zv{from{transform:scale(1.14)}to{transform:scale(1)}}}}
 
 @media(max-width:900px){nav a:not(.pilula){display:none}.capa .txt,.base,.cab,.duo,.vem,.perg{grid-template-columns:minmax(0,1fr)}.lado{text-align:left;justify-items:start}.cab p{justify-self:start}
@@ -370,7 +370,9 @@ nav a.atv::after{transform:scaleX(1)}
 }
 @media(prefers-reduced-motion:reduce){.menu,.ml a,.mb i{transition:none}}
 /* o degradê dos slides ficava escondido atrás da foto */
-.lam>img{z-index:0}.lam::after{z-index:1}
+.lam img{z-index:0}.lam::after{z-index:1}
+.lam picture,.sobre picture,.gal picture{display:contents}
+@media(max-width:700px){.sobre img{top:-16%;height:116%}}
 h1,.tit{text-wrap:balance}
 @media(max-width:600px){.lam .sim{top:calc(clamp(84px,11vh,112px) + 32px);left:var(--m);right:auto}}
 .zero+.zero{margin-top:0;border-top:0}.duv{margin-top:18px;font-size:14px}.duv a{color:inherit;text-underline-offset:4px}
@@ -387,7 +389,7 @@ h1,.tit{text-wrap:balance}
 
 <main id="topo">
 <section class="capa">
-<picture><source media="(max-width:700px)" srcset="fotos/capa-m.jpg"><img src="fotos/capa.jpg" width="1920" height="1088" alt="Terreno à venda em Mariscal, Bombinhas: o bar ao entardecer, com as luzes acesas, o deck de madeira e a casa de dois andares ao lado, entre árvores altas" fetchpriority="high"></picture>
+<picture><source media="(max-width:700px)" srcset="fotos/frente-bar-v.jpg" width="1088" height="1920"><img src="fotos/capa.jpg" width="1920" height="1088" alt="Terreno à venda em Mariscal, Bombinhas: o bar com deck de madeira, no meio do jardim, e a casa ao lado, entre árvores altas" fetchpriority="high"></picture>
 <div class="txt">
 <div><span class="rot">Terreno com bar e casa à venda · Mariscal, Bombinhas · SC</span><h1>Um bar e uma casa <em>entre dois mares.</em></h1><p class="sub">Dois lotes em L · cerca de 720 m² · 500 m da baía · 1 km da Praia de Mariscal</p></div>
 <div class="lado"><div class="valor"><small class="rot">Investimento</small>R$ 1.800.000</div><a class="pilula cheia" data-zap href="#contato">Agendar visita</a></div>
@@ -415,11 +417,11 @@ h1,.tit{text-wrap:balance}
 <section class="escuro" id="inclui">
 <div class="sec" style="padding-bottom:clamp(40px,6vw,88px)"><div class="in cab"><div><span class="rot">O que está incluído</span><h2 class="tit esq med" style="margin-top:18px">Três partes, <em>um só negócio.</em></h2></div>
 <p>O bar, a casa e o terreno são vendidos juntos, por um único valor.</p></div></div>
-<article class="lam"><img src="fotos/bar.jpg" alt="Deck do bar ambientado com mesas, cadeiras e luzes ao entardecer" loading="lazy"><span class="cont rot">01 / 03</span><span class="sim rot">Simulação de ambientação</span>
+<article class="lam"><picture><source media="(max-width:700px)" srcset="fotos/bar-v.jpg"><img src="fotos/bar.jpg" alt="Deck do bar ambientado com mesas, cadeiras e luzes ao entardecer" loading="lazy"></picture><span class="cont rot">01 / 03</span><span class="sim rot">Simulação de ambientação</span>
 <div class="base"><div><span class="rot">Salão · deck · balcão · cozinha</span><h3>O bar</h3><p>Salão com portas de vidro, deck de madeira, área coberta, balcão de granito e cozinha com bancada refrigerada. A estrutura está de pé, pronta para ganhar vida de novo.</p></div><a class="pilula" href="#galeria">Ver fotos</a></div></article>
-<article class="lam"><img src="fotos/mezanino.jpg" alt="Mezanino todo revestido em madeira, com janela e cama" loading="lazy"><span class="cont rot">02 / 03</span>
+<article class="lam"><picture><source media="(max-width:700px)" srcset="fotos/mezanino-v.jpg"><img src="fotos/mezanino.jpg" alt="Mezanino todo revestido em madeira, com janela e cama" loading="lazy"></picture><span class="cont rot">02 / 03</span>
 <div class="base"><div><span class="rot">Dois andares · suíte · mezanino</span><h3>A casa</h3><p>Suíte espaçosa com banheiro no andar de cima, mezanino todo em madeira, varanda coberta e telhado de barro, entre árvores adultas.</p></div><a class="pilula" href="#galeria">Ver fotos</a></div></article>
-<article class="lam"><img src="fotos/fachada-geral.jpg" alt="O terreno visto da rua: bar, jardim, árvores altas e a casa" loading="lazy"><span class="cont rot">03 / 03</span>
+<article class="lam"><picture><source media="(max-width:700px)" srcset="fotos/terreno-v.jpg"><img src="fotos/fachada-geral.jpg" alt="O terreno visto da rua: bar, jardim, árvores altas e a casa" loading="lazy"></picture><span class="cont rot">03 / 03</span>
 <div class="base"><div><span class="rot">Dois lotes · frente para a Rua Ametista</span><h3>O terreno</h3><p>Cerca de 720 m² somando os dois lotes, com gramado e árvores grandes. Espaço para manter como está, ampliar ou criar um projeto novo.</p></div><a class="pilula" href="#terreno">Ver planta</a></div></article>
 <div class="sec filme" id="video"><div class="in">
 <div class="topo"><span class="rot">Em vídeo</span><span class="rot">Gravado no local</span></div>
@@ -522,7 +524,7 @@ h1,.tit{text-wrap:balance}
 <h2 class="tit">Por dentro <em>e por fora.</em></h2>
 <div class="gal" id="grade"></div>
 <div class="galnav"><span class="rot" id="galn"></span><div><button id="galA" aria-label="Foto anterior">←</button><button id="galP" aria-label="Próxima foto">→</button></div></div>
-<p class="nota" style="margin-top:22px;max-width:80ch">Fotos reais do imóvel, tratadas digitalmente: luz, céu, jardim e organização dos ambientes foram ajustados. As imagens marcadas como simulação mostram móveis e decoração que não estão no local. O estado atual deve ser conferido na visita.</p>
+<p class="nota" style="margin-top:22px;max-width:80ch">Fotos reais do imóvel, tratadas digitalmente: luz, céu, jardim e organização dos ambientes foram ajustados. Nas fotos em pé, feitas para o celular, o céu, as copas das árvores e o gramado foram completados. As imagens marcadas como simulação mostram móveis e decoração que não estão no local. O estado atual deve ser conferido na visita.</p>
 </div></section>
 
 <section class="sec centro" id="valor"><div class="in">
@@ -559,7 +561,7 @@ h1,.tit{text-wrap:balance}
 </div></div>
 </div></section>
 
-<section class="sobre" id="contato"><img src="fotos/noite.jpg" alt="O bar e a casa ao anoitecer, com as luzes acesas" loading="lazy">
+<section class="sobre" id="contato"><picture><source media="(max-width:700px)" srcset="fotos/capa-v.jpg"><img src="fotos/noite.jpg" alt="O bar e a casa ao anoitecer, com as luzes acesas" loading="lazy"></picture>
 <div class="in"><span class="rot">Contato</span><h2 class="tit esq" style="margin-top:16px">Venha ver <em>de perto.</em></h2>
 <div class="acoes"><a class="pilula cheia" id="zap" hidden>Agendar visita · (47) 99663-0515</a><a class="pilula" data-zap="Olá! Vi o anúncio do imóvel na Rua Ametista, em Mariscal, e tenho uma dúvida." href="#contato">Tirar uma dúvida</a><p id="ctxt">Fale direto com a proprietária para tirar dúvidas e marcar uma visita.<br>R. Ametista, 2127 · Mariscal · Bombinhas/SC</p></div>
 </div></section>
@@ -635,7 +637,7 @@ const fontes=[
 ["Distâncias (OpenStreetMap)", "https://www.openstreetmap.org/copyright"]];
 
 const $=i=>document.getElementById(i);
-$('grade').innerHTML=fotos.map(([f,t,s],i)=>`<button data-i="${i}" aria-label="Ampliar: ${t}"><img src="fotos/${f}-p.jpg" srcset="fotos/${f}-p.jpg 900w, fotos/${f}.jpg 1600w" sizes="(max-width:600px) 100vw, 55vw" alt="${t}" loading="lazy">${s?'<u>Simulação</u>':''}<span>${t}</span></button>`).join('');
+$('grade').innerHTML=fotos.map(([f,t,s],i)=>`<button data-i="${i}" aria-label="Ampliar: ${t}"><picture><source media="(max-width:700px)" srcset="fotos/${f}-g.jpg"><img src="fotos/${f}-p.jpg" srcset="fotos/${f}-p.jpg 900w, fotos/${f}.jpg 1600w" sizes="(max-width:900px) 100vw, 55vw" alt="${t}" loading="lazy"></picture>${s?'<u>Simulação</u>':''}<span>${t}</span></button>`).join('');
 const lista=a=>a.map(([q,t,p])=>`<li><span class="rot">${q}</span><div><b>${t}</b><p>${p}</p></div></li>`).join('');$('vem').innerHTML=lista(vem);$('rua').innerHTML=lista(rua);
 $('fontes').innerHTML='Fontes: '+fontes.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')+'.';
 let n=0;const abre=i=>{n=(i+fotos.length)%fotos.length;$('grande').src=`fotos/${fotos[n][0]}.jpg`;$('grande').alt=fotos[n][1];$('leg').textContent=fotos[n][1]+(fotos[n][2]?' (simulação)':'')};
@@ -714,7 +716,7 @@ const passo=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=p<1?fmt(fim*(1-Ma
 const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ioN.unobserve(e.target);conta(e.target)}}),{threshold:.6});
 document.querySelectorAll('.fatos b,.nums b,.param b').forEach(b=>ioN.observe(b));
 // capa: outras fotos entram depois que a página carregou
-const mais=matchMedia('(max-width:700px)').matches?[["fotos/casa-varanda-m.jpg", "A casa e a varanda coberta"], ["fotos/frente-bar-m.jpg", "O bar visto do jardim"], ["fotos/deck-jardim-m.jpg", "O deck, o jardim e a casa"]]:[["fotos/frente-bar.jpg", "O bar visto do jardim"], ["fotos/deck-jardim.jpg", "O deck, o jardim e a casa"], ["fotos/fachada-geral.jpg", "Bar, jardim e casa vistos da rua"]],ims=[im0];let ks=0;
+const mais=matchMedia('(max-width:700px)').matches?[["fotos/casa-varanda-v.jpg", "A casa e a varanda coberta"], ["fotos/deck-jardim-v.jpg", "O deck, o jardim e a casa"]]:[["fotos/frente-bar.jpg", "O bar visto do jardim"], ["fotos/deck-jardim.jpg", "O deck, o jardim e a casa"], ["fotos/fachada-geral.jpg", "Bar, jardim e casa vistos da rua"]],ims=[im0];let ks=0;
 const troca=k=>{ks=k;ims.forEach((m,j)=>{if(j===k){m.classList.remove('kb');void m.offsetWidth;m.classList.add('kb','at')}else m.classList.remove('at')});[...$('pass').children].forEach((d,j)=>d.classList.toggle('at',j===k))};
 const sobe=()=>setTimeout(()=>{let f=0;const nv=mais.map(([s,a])=>{const m=new Image();m.alt=a;m.onload=()=>{if(++f<mais.length)return;im0.closest('picture').after(...nv);ims.push(...nv);
 $('pass').innerHTML=ims.map(()=>'<i></i>').join('');$('pass').firstChild.classList.add('at');setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)troca((ks+1)%ims.length)},6500)};m.src=s;return m})},2600);
